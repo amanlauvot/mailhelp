@@ -1,0 +1,8 @@
+sender,subject,body,expected_category
+office@exports.example,Packing list,The pallet count now matches the commercial invoice for container EX-42.,ham
+operations@exports.example,Port booking,The vessel cutoff moved to Friday evening. Please amend the trucking slot.,ham
+team@exports.example,Certificate of origin,The signed certificate is ready at the documentation desk.,ham
+offers@external.example,Freight marketplace,Limited time offer on passes to Freight marketplace. Act now for discounted entry.,spam
+catalogue@external.example,customs documentation bundle,Claim a free gift with every customs documentation bundle purchase. This unsolicited catalogue is available all week.,spam
+claims@external.example,Action requested,Send a wire transfer to our replacement agent to release your container.,scam
+contact@external.example,Confidential follow-up,Your cargo is detained. Pay the unofficial clearance charge to the contact below.,scam

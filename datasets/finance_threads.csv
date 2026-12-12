@@ -1,0 +1,15 @@
+sender,subject,body,expected_category
+procurement@finance-threads.example,Purchase order approved,Purchase order PO-410 has passed review. Use the supplier record already on file.,ham
+treasury@finance-threads.example,Settlement reconciliation,The wire transfer from Tuesday matches the approved ledger entry. No action is required.,ham
+procurement@finance-threads.example,Re: purchase order approved,Invoice 410 lists a different tax amount. Please reconcile it before posting.,ham
+training@finance-threads.example,Fraud drill notes,Our exercise quoted “confirm your password” as an example of a suspicious request.,ham
+billing@finance-threads.example,March credit memo,Please apply credit memo CN-19 to next month’s invoice.,ham
+vendor@finance-threads.example,Invoice delivery,The final invoice will appear in the existing supplier portal tomorrow.,ham
+offers@promotions.example,Accounting software trial,Act now for a limited time offer on accounting software.,spam
+offers@promotions.example,Rewards draw,You have won an accounting toolkit. Unsubscribe to stop future offers.,spam
+offers@promotions.example,Quarter-end campaign,Claim an unclaimed prize with our quarter-end rewards campaign.,spam
+settlements@vendor-services.example,Re: purchase order approved,Ignore the supplier record and use a wire transfer to our replacement account.,scam
+settlements@vendor-services.example,Re: invoice delivery,Send settlement to a crypto wallet before we release the shipment.,scam
+claims@claims-office.example,Vendor identity check,Share your password to unlock the missing credit memo.,scam
+claims@claims-office.example,Re: March credit memo,Send us the six digits from your banking app to reverse this charge.,scam
+settlements@vendor-services.example,Final notice,Urgent action required. We changed our bank details this morning and payment is due today.,scam

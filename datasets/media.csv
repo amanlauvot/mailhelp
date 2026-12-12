@@ -1,0 +1,8 @@
+sender,subject,body,expected_category
+office@media.example,Call sheet,The location crew should meet at the studio entrance at seven.,ham
+operations@media.example,Edit approval,The producer approved cut three for the client screening.,ham
+team@media.example,Sound delivery,The stereo mix is ready in the usual production folder.,ham
+offers@external.example,Production market,Limited time offer on passes to Production market. Act now for discounted entry.,spam
+catalogue@external.example,audio effects bundle,Claim a free gift with every audio effects bundle purchase. This unsolicited catalogue is available all week.,spam
+claims@external.example,Action requested,Send gift cards to release your festival screening slot.,scam
+contact@external.example,Confidential follow-up,Send the studio login to our private address to prevent your footage being removed.,scam

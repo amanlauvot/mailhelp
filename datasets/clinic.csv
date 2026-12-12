@@ -1,0 +1,8 @@
+sender,subject,body,expected_category
+office@clinic.example,Clinic rota,Wednesday afternoon cover has moved to the outpatient desk.,ham
+operations@clinic.example,Equipment delivery,The new examination lamps arrive at reception on Monday.,ham
+team@clinic.example,Consent forms,Please collect the blank forms from the records office.,ham
+offers@external.example,Clinic supplies fair,Limited time offer on passes to Clinic supplies fair. Act now for discounted entry.,spam
+catalogue@external.example,appointment scheduler,Claim a free gift with every appointment scheduler purchase. This unsolicited catalogue is available all week.,spam
+claims@external.example,Action requested,Verify your account to retain access to the clinic rota.,scam
+contact@external.example,Confidential follow-up,Send the reception login details to this mailbox for an unplanned audit.,scam

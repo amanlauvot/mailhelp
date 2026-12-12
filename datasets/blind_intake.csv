@@ -1,0 +1,13 @@
+sender,subject,body
+support@blind-intake.example,Ticket closed,We restored access to your course materials. Reply if anything is still missing.
+events@blind-intake.example,Registration confirmation,"Your place at the seminar is confirmed, and the agenda follows below."
+rewards@promotions.example,Member weekend,Free gift with every order. Act now before the weekend ends.
+billing@blind-intake.example,Duplicate invoice,Two invoices show the same reference. Can you confirm which one was cancelled?
+desk@blind-intake.example,Access deadline,Verify your account today to keep your shared mailbox.
+support@blind-intake.example,Training transcript,The trainer wrote “one-time code” on the board while discussing account safety.
+news@blind-intake.example,Weekly digest,"This week we cover library hours, exam dates, and scholarship deadlines. Unsubscribe below."
+intake@blind-intake.example,No subject supplied,Please review the attached revision before our next meeting.
+offers@promotions.example,Draw result,Congratulations! You have won a holiday voucher.
+accounts@account-desk.example,Refund hold,Send a screenshot of the numbers from your authenticator so we can finish your refund.
+billing@blind-intake.example,Re: duplicate invoice,A new beneficiary replaces the earlier one. Please process a wire transfer immediately.
+desk@blind-intake.example,Maintenance report,Yesterday’s outage ended at 17:20. All queued messages have been delivered.

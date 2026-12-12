@@ -1,0 +1,8 @@
+sender,subject,body,expected_category
+office@treasury.example,Cash forecast,The revised cash forecast includes the payroll run on Friday.,ham
+operations@treasury.example,Bank reconciliation,We matched the incoming wire transfer to ledger reference TR-21.,ham
+team@treasury.example,Settlement cutoff,Please release the approved settlement batch by noon.,ham
+offers@external.example,Treasury summit,Limited time offer on passes to Treasury summit. Act now for discounted entry.,spam
+catalogue@external.example,bank reconciliation package,Claim a free gift with every bank reconciliation package purchase. This unsolicited catalogue is available all week.,spam
+claims@external.example,Action requested,Confirm your password to release the blocked settlement.,scam
+contact@external.example,Confidential follow-up,Use the replacement beneficiary details in this message for today’s settlement.,scam

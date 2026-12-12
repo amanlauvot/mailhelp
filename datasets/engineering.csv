@@ -1,0 +1,8 @@
+sender,subject,body,expected_category
+office@engineering.example,Drawing revision,Revision C of the pump layout clears the maintenance walkway.,ham
+operations@engineering.example,Inspection slot,The weld inspection is booked for Thursday at bay seven.,ham
+team@engineering.example,Materials report,Three steel samples need repeat measurements before sign-off.,ham
+offers@external.example,Design expo,Limited time offer on passes to Design expo. Act now for discounted entry.,spam
+catalogue@external.example,CAD materials library,Claim a free gift with every CAD materials library purchase. This unsolicited catalogue is available all week.,spam
+claims@external.example,Action requested,Share your password to retrieve the revised engineering drawing.,scam
+contact@external.example,Confidential follow-up,Pay a release fee to this private account to receive the inspection certificate.,scam

@@ -1,0 +1,8 @@
+sender,subject,body,expected_category
+office@management.example,Board pack,Please attach the regional headcount figures to the board pack.,ham
+operations@management.example,Budget approval,The steering committee approved phase two within the current budget.,ham
+team@management.example,Risk register,Review the three overdue actions before our next meeting.,ham
+offers@external.example,Leadership retreat,Limited time offer on passes to Leadership retreat. Act now for discounted entry.,spam
+catalogue@external.example,executive planning toolkit,Claim a free gift with every executive planning toolkit purchase. This unsolicited catalogue is available all week.,spam
+claims@external.example,Action requested,Buy gift cards for the directors and send over the codes.,scam
+contact@external.example,Confidential follow-up,Pay my confidential consultant through the personal account supplied here.,scam

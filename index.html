@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#F5F5F7" />
+  <title>Mailhelp — Email risk checker</title>
+  <link rel="stylesheet" href="glass.css?v=signals-1">
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <a class="brand" href="#" aria-label="Mailhelp home"><svg class="brand-icon" viewBox="0 0 32 32" aria-hidden="true"><rect x="3.5" y="6.5" width="25" height="19" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><path d="m5 9 11 9 11-9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><g class="logo-lens" stroke="#18477c" stroke-width="2.6" stroke-linecap="round"><path d="m22 21 6 7"/><circle cx="18" cy="17" r="5.5" fill="#d9f4ff"/></g></svg><span class="brand-name">mailhelp</span></a>
+<nav class="nav" aria-label="Mailhelp screens">
+<details class="nav-group" name="navigation"><summary><span aria-hidden="true">📬</span>Workspace</summary>
+<a class="nav-item active" href="#dashboard" data-page="dashboard"><span class="nav-icon">⌂</span> Overview</a>
+<a class="nav-item" href="#inbox" data-page="inbox"><span class="nav-icon">✉</span> Gmail inbox</a>
+<a class="nav-item" href="#analyzer" data-page="analyzer"><span class="nav-icon">⌕</span> Email analyzer</a>
+<a class="nav-item" href="#review-queue" data-page="review-queue"><span class="nav-icon">☑</span> Review queue <span id="reviewQueueBadge" class="nav-count">0</span></a></details>
+<details class="nav-group" name="navigation"><summary><span aria-hidden="true">🔎</span>Data analysis</summary>
+<a class="nav-item" href="#dataset" data-page="dataset"><span class="nav-icon">▦</span> Dataset lab</a>
+<a class="nav-item" href="#explorer" data-page="explorer"><span class="nav-icon">☷</span> Dataset explorer</a>
+<a class="nav-item" href="#analytics" data-page="analytics"><span class="nav-icon">▤</span> Analytics</a>
+<a class="nav-item" href="#senders" data-page="senders"><span class="nav-icon">◉</span> Sender insights</a>
+<a class="nav-item" href="#evaluation" data-page="evaluation"><span class="nav-icon">◎</span> Model evaluation</a>
+<a class="nav-item" href="#experiments" data-page="experiments"><span class="nav-icon">⇄</span> Comparison lab</a></details>
+<details class="nav-group" name="navigation"><summary><span aria-hidden="true">📚</span>Reference</summary>
+<a class="nav-item" href="#signals" data-page="signals"><span class="nav-icon">⚑</span> Signal library</a>
+<a class="nav-item" href="#method" data-page="method"><span class="nav-icon">◈</span> Methodology</a>
+<a class="nav-item" href="#settings" data-page="settings"><span class="nav-icon">⚙</span> Settings</a></details></nav>
+      <div class="sidebar-bottom">
+        <div class="gmail-card"><div class="gmail-icon">G</div><div><strong>Gmail connection</strong><span>Not connected</span></div><span class="status-dot"></span></div>
+        <div class="side-note">Your inbox stays private.<br />Analysis runs in this browser.</div>
+      </div>
+    </aside>
+
+    <main class="main" id="app">
+      <header class="topbar"><a class="mobile-brand" href="#dashboard" aria-label="Mailhelp home">mailhelp</a><div class="breadcrumb">Workspace <span>/</span> <b id="pageTitle">Overview</b></div><select id="mobilePage" aria-label="Choose workspace page"><optgroup label="Workspace"><option value="dashboard">Overview</option><option value="inbox">Gmail inbox</option><option value="analyzer">Email analyzer</option><option value="review-queue">Review queue</option></optgroup><optgroup label="Data analysis"><option value="dataset">Dataset lab</option><option value="explorer">Dataset explorer</option><option value="analytics">Analytics</option><option value="senders">Sender insights</option><option value="evaluation">Model evaluation</option><option value="experiments">Comparison lab</option></optgroup><optgroup label="Reference"><option value="signals">Signal library</option><option value="method">Methodology</option><option value="settings">Settings</option></optgroup></select><button type="button" id="botToggle" aria-controls="botPanel" aria-expanded="false"><span aria-hidden="true">🐣</span> Your Chick</button></header>
+      <section class="app-page active" id="page-dashboard" data-title="Overview">
+        <section class="hero glass-hero"><div><h1>Workspace overview</h1><p>Explore your mailbox, inspect flagged messages, and trace each prediction.</p></div></section>
+        <div class="overview-stats">
+          <article class="panel overview-stat"><i class="stat-sticker" aria-hidden="true">💌</i><span>ANALYZED EMAILS</span><strong id="overviewTotal">0</strong><small>Current dataset</small></article>
+          <article class="panel overview-stat"><i class="stat-sticker" aria-hidden="true">🌱</i><span>HAM</span><strong id="overviewHam">0</strong><small>Predicted low signal</small></article>
+          <article class="panel overview-stat"><i class="stat-sticker" aria-hidden="true">📣</i><span>SPAM</span><strong id="overviewSpam">0</strong><small>Unsolicited patterns</small></article>
+          <article class="panel overview-stat"><i class="stat-sticker" aria-hidden="true">🛡️</i><span>SCAM</span><strong id="overviewScam">0</strong><small>Higher risk patterns</small></article>
+        </div>
+        <aside class="activity-rail"><h2>Messages to inspect</h2><p id="inspectCaption">Load a dataset to see messages here.</p><div id="inspectMessages"></div></aside><section class="panel insight signal-panel"><h2>Most frequent signals</h2><p>Select a phrase to inspect the emails that triggered it.</p><div id="topSignals" class="distribution-chart"></div></section>
+        <div class="overview-grid">
+          <section class="panel overview-card"><h2>Analyze a message</h2><p>Check an email with a transparent rule based assessment and see the matched evidence.</p><button class="primary-button" data-go-page="analyzer" type="button">Open analyzer <span class="arrow">↗</span></button></section>
+          <section class="panel overview-card"><h2>Explore your dataset</h2><p>Upload a CSV to view category counts, inspect predictions, and compare with provided labels.</p><button class="primary-button" data-go-page="dataset" type="button">Open dataset lab <span class="arrow">↗</span></button></section>
+        </div>
+
+
+      </section>
+      <div class="app-page" id="page-analyzer" data-title="Email analyzer">
+      <section class="hero"><h1>Email analyzer</h1><p>Check an email for spam and scam signals. Get a clear verdict and see exactly which words raised a flag.</p></section>
+
+      <section class="analyzer-grid">
+        <div class="panel input-panel">
+          <div class="panel-heading"><div><div class="step">01 <span>·</span> EMAIL CONTENT</div><h2>Paste an email to check</h2></div><button class="text-button" id="clearBtn" type="button">Clear</button></div>
+          <label class="field-label" for="subject">Subject <span>OPTIONAL</span></label>
+          <input id="subject" type="text" placeholder="e.g. Your account needs attention" maxlength="240" />
+          <label class="field-label body-label" for="emailBody">Email content <span>REQUIRED</span></label>
+          <textarea id="emailBody" placeholder="Paste the sender, message, and any links here…" maxlength="12000"></textarea>
+          <div class="input-footer"><span id="charCount">0 / 12,000 characters</span><button id="analyzeBtn" class="primary-button" type="button"><span>Analyze email</span><span class="arrow">↗</span></button></div>
+          <div class="sample-row"><span>Try an example</span><button type="button" class="sample-link" data-sample="ham">Ham</button><span class="sample-sep">·</span><button type="button" class="sample-link" data-sample="spam">Spam</button><span class="sample-sep">·</span><button type="button" class="sample-link" data-sample="scam">Scam</button></div>
+        </div>
+
+        <section class="panel result-panel" aria-live="polite" aria-atomic="true">
+          <div class="panel-heading"><div><div class="step">02 <span>·</span> YOUR RESULT</div><h2>Risk assessment</h2></div><span class="result-lock">◉ LOCAL</span></div>
+          <div id="emptyState" class="empty-state"><div class="empty-art"><div class="art-ring ring-one"></div><div class="art-ring ring-two"></div><div class="art-mail">✉</div><span class="spark spark-a">✦</span><span class="spark spark-b">✧</span></div><strong>Ready when you are</strong><p>Your verdict and matching keywords will appear here.</p></div>
+          <div id="resultState" class="result-state" hidden>
+            <div class="verdict-row"><div id="verdictIcon" class="verdict-icon">✓</div><div><div id="verdictLabel" class="verdict-label">Ham</div><div id="verdictSub" class="verdict-sub">No strong risk signals found</div></div><span id="confidence" class="confidence">LOW RISK</span></div>
+            <div class="rule-strength-row"><span id="ruleStrength">Rule signal: weak</span><span id="reviewStatus" class="review-status">Needs review</span></div>
+            <section class="mail-summary"><div class="chart-heading">MAIL SUMMARY</div><p id="mailSummary">A short summary of the email will appear here.</p><small>Extracted from the message text · processed locally</small></section>
+            <p id="summary" class="summary"></p>
+            <div class="signals-heading"><span>KEYWORD SIGNALS</span><span id="signalCount">0 FOUND</span></div>
+            <div id="signalList" class="signal-list"></div>
+            <div id="noSignals" class="no-signals" hidden>No high-risk keywords were found in this email.</div>
+            <div class="disclaimer"><span>ⓘ</span><p>This is a keyword-based first check, not a guarantee. Don’t click links or share sensitive information based only on this result.</p></div>
+          </div>
+        </section>
+      </section>
+      </div>
+
+      <section class="app-page" id="page-inbox" data-title="Gmail inbox">
+      <section class="hero"><h1>Gmail inbox</h1><p>Review recent messages and inspect their risk assessments.</p></section><section class="gmail-banner" id="gmailConnectPanel"><div class="gmail-banner-icon">G</div><div class="gmail-copy"><strong>Check your Gmail inbox</strong><span id="gmailStatus">Connect with Google to load recent messages. Access is read-only.</span></div><button class="connect-button" id="connectGmail" type="button">Connect Gmail <span>↗</span></button></section>
+      <section class="gmail-inbox" id="gmailInbox" hidden><div class="inbox-heading"><div><div class="step">YOUR INBOX <span>·</span> READ ONLY</div><h2>Recent messages</h2></div><button class="text-button" id="refreshGmail" type="button">Refresh</button></div><div id="gmailMessages" class="gmail-messages"></div></section>
+      <section class="panel screen-note"><h2>Gmail privacy</h2><p>Mailhelp requests access only after you choose Connect Gmail. The current prototype requests read-only access and loads up to 15 recent inbox messages. Messages are analyzed in your browser.</p></section>
+      </section>
+
+      <section class="app-page" id="page-dataset" data-title="Dataset lab">
+      <section class="batch-section" id="batch-analysis">
+        <div class="batch-intro"><div><div class="step">LOCAL PYTHON <span>·</span> PANDAS + NUMPY + MATPLOTLIB</div><h2>Analyze a sample email dataset</h2><p>Upload a CSV to classify emails as Ham, Spam, or Scam. Python analyzes the file locally on this computer.</p></div><a class="template-button" href="sample_emails.csv" download>Download sample CSV <span>↓</span></a></div>
+<section class="collection"><h2>Practice datasets</h2><p>Synthetic mailboxes for classroom investigation.</p><div class="collection-grid"><article class="panel collection-card"><small>14 messages · labeled</small><h3>Campus mailbox</h3><p>Separate routine student mail from promotions and scholarship scams.</p><div><button type="button" class="sample-data-button" data-dataset="datasets/campus_mail.csv">Analyze</button><a href="datasets/campus_mail.csv" download>Download CSV</a></div></article><article class="panel collection-card"><small>14 messages · labeled</small><h3>Finance correspondence</h3><p>Compare similar invoice subjects, quoted warnings and changes to payment instructions.</p><div><button type="button" class="sample-data-button" data-dataset="datasets/finance_threads.csv">Analyze</button><a href="datasets/finance_threads.csv" download>Download CSV</a></div></article><article class="panel collection-card"><small>12 messages · unlabeled</small><h3>Blind inbox review</h3><p>Inspect the evidence and record your own verdicts before assigning labels.</p><div><button type="button" class="sample-data-button" data-dataset="datasets/blind_intake.csv">Analyze</button><a href="datasets/blind_intake.csv" download>Download CSV</a></div></article><article class="panel collection-card"><small>🏦 7 messages · labeled</small><h3>Treasury operations</h3><p>Cash forecast, Bank reconciliation, Settlement cutoff.</p><div><button type="button" class="sample-data-button" data-aliases="treasury,finance manager" data-dataset="datasets/treasury.csv">Analyze</button><a href="datasets/treasury.csv" download>Download CSV</a></div></article><article class="panel collection-card"><small>📋 7 messages · labeled</small><h3>Management office</h3><p>Board pack, Budget approval, Risk register.</p><div><button type="button" class="sample-data-button" data-aliases="manager,management,business manager" data-dataset="datasets/management.csv">Analyze</button><a href="datasets/management.csv" download>Download CSV</a></div></article><article class="panel collection-card"><small>🩺 7 messages · labeled</small><h3>Clinic administration</h3><p>Clinic rota, Equipment delivery, Consent forms.</p><div><button type="button" class="sample-data-button" data-aliases="doctor,medical,healthcare,clinic" data-dataset="datasets/clinic.csv">Analyze</button><a href="datasets/clinic.csv" download>Download CSV</a></div></article><article class="panel collection-card"><small>⚙️ 7 messages · labeled</small><h3>Engineering projects</h3><p>Drawing revision, Inspection slot, Materials report.</p><div><button type="button" class="sample-data-button" data-aliases="engineer,engineering" data-dataset="datasets/engineering.csv">Analyze</button><a href="datasets/engineering.csv" download>Download CSV</a></div></article><article class="panel collection-card"><small>🚢 7 messages · labeled</small><h3>Export logistics</h3><p>Packing list, Port booking, Certificate of origin.</p><div><button type="button" class="sample-data-button" data-aliases="exporter,exports,export" data-dataset="datasets/exports.csv">Analyze</button><a href="datasets/exports.csv" download>Download CSV</a></div></article><article class="panel collection-card"><small>🛍️ 7 messages · labeled</small><h3>Retail operations</h3><p>Stock count, Return pickup, Shelf labels.</p><div><button type="button" class="sample-data-button" data-aliases="retail,shop,store" data-dataset="datasets/retail.csv">Analyze</button><a href="datasets/retail.csv" download>Download CSV</a></div></article><article class="panel collection-card"><small>🏨 7 messages · labeled</small><h3>Hotel reservations</h3><p>Group booking, Late arrival, Breakfast roster.</p><div><button type="button" class="sample-data-button" data-aliases="hotel,hospitality,reservations" data-dataset="datasets/hotel.csv">Analyze</button><a href="datasets/hotel.csv" download>Download CSV</a></div></article><article class="panel collection-card"><small>🌱 7 messages · labeled</small><h3>Agriculture cooperative</h3><p>Harvest pickup, Irrigation schedule, Seed delivery.</p><div><button type="button" class="sample-data-button" data-aliases="agriculture,farmer,farming" data-dataset="datasets/agriculture.csv">Analyze</button><a href="datasets/agriculture.csv" download>Download CSV</a></div></article><article class="panel collection-card"><small>🏗️ 7 messages · labeled</small><h3>Construction site</h3><p>Concrete pour, Permit renewal, Lift plan.</p><div><button type="button" class="sample-data-button" data-aliases="construction,builder" data-dataset="datasets/construction.csv">Analyze</button><a href="datasets/construction.csv" download>Download CSV</a></div></article><article class="panel collection-card"><small>🎬 7 messages · labeled</small><h3>Media production</h3><p>Call sheet, Edit approval, Sound delivery.</p><div><button type="button" class="sample-data-button" data-aliases="media,film,producer" data-dataset="datasets/media.csv">Analyze</button><a href="datasets/media.csv" download>Download CSV</a></div></article></div></section>        <div class="batch-upload panel"><div class="upload-copy"><strong>Choose your email CSV</strong><span>Required: <code>body</code>. Optional: <code>subject</code>, <code>sender</code>, <code>expected_category</code>.</span></div><button class="sample-data-button" id="runSampleData" type="button">Run sample dataset</button><label class="file-button" for="csvFile">Choose CSV file</label><input id="csvFile" type="file" accept=".csv,text/csv" /><span id="fileName" class="file-name">No file selected</span></div>
+        <div id="batchStatus" class="batch-status" role="status" hidden></div>
+        <div id="batchResults" class="batch-results" hidden>
+          <div class="batch-summary"><div class="summary-title"><div class="step">DATASET SUMMARY</div><h3 id="batchTitle">Analysis results</h3></div><div class="summary-stats"><div class="stat-card"><span>Emails</span><strong id="totalCount">0</strong></div><div class="stat-card ham-stat"><span>Ham</span><strong id="hamCount">0</strong></div><div class="stat-card spam-stat"><span>Spam</span><strong id="spamCount">0</strong></div><div class="stat-card scam-stat"><span>Scam</span><strong id="scamCount">0</strong></div><div id="accuracyCard" class="stat-card accuracy-stat" hidden><span>Label match</span><strong id="accuracyValue">—</strong><small id="accuracyDetail"></small></div><div id="errorCard" class="stat-card error-stat" hidden><span>Label mismatches</span><strong id="errorValue">0</strong></div></div>
+            <div class="category-chart"><div class="chart-heading">CATEGORY DISTRIBUTION · PYTHON / MATPLOTLIB</div><img id="pythonCategoryChart" class="python-category-chart" alt="Matplotlib bar chart showing the number of Ham, Spam, and Scam emails" /></div>
+            <p id="metricNote" class="metric-note" hidden></p></div>
+          <div class="results-toolbar"><span id="resultsNote">Predicted categories and matching keywords</span><button id="downloadResults" class="text-button" type="button">Download results CSV ↓</button></div>
+          <div class="table-wrap"><table class="results-table"><thead><tr><th>SUBJECT</th><th>SENDER</th><th>PREDICTION</th><th>RULE SIGNAL</th><th>REVIEW</th><th>KEYWORD SIGNALS</th><th>EXPECTED</th></tr></thead><tbody id="resultsBody"></tbody></table></div>
+        </div>
+      </section>
+      </section>
+
+      <section class="app-page" id="page-explorer" data-title="Dataset explorer">
+        <section class="hero screen-hero"><h1>Dataset explorer</h1><p>Search, filter, and open analyzed emails from the latest dataset.</p></section>
+        <section class="panel screen-panel"><div class="screen-toolbar"><input id="explorerSearch" type="search" placeholder="Search subject, sender, body, or signal" aria-label="Search emails"/><select id="explorerCategory" aria-label="Filter by category"><option value="all">All categories</option><option value="ham">Ham</option><option value="spam">Spam</option><option value="scam">Scam</option></select><label class="check-filter"><input id="reviewOnly" type="checkbox"/> Needs review</label><button id="exportFilteredRows" class="text-button" type="button">Download filtered CSV ↓</button></div><button id="activeSignal" class="signal-chip" type="button" hidden></button><div id="explorerCount" class="explorer-count">Run a dataset analysis to explore rows.</div><div class="table-wrap"><table class="results-table"><thead><tr><th>SUBJECT</th><th>SENDER</th><th>CATEGORY</th><th>STRENGTH</th><th>REVIEW</th><th>SIGNALS</th></tr></thead><tbody id="explorerRows"></tbody></table></div></section>
+      </section>
+
+      <section class="app-page" id="page-evaluation" data-title="Model evaluation">
+        <section class="hero screen-hero"><h1>Evaluation report</h1><p>Compare Mailhelp's predictions with expected labels in your CSV. Metrics are calculated only for labeled rows.</p></section>
+        <div id="evaluationEmpty" class="panel screen-panel empty-report">Run a CSV with an <code>expected_category</code> column to calculate evaluation metrics.</div>
+        <div id="evaluationContent" hidden><div class="metric-grid"><article class="panel metric-card"><span>ACCURACY</span><strong id="evalAccuracy">—</strong><small>Correct predictions / labeled rows</small></article><article class="panel metric-card"><span>LABELED ROWS</span><strong id="evalLabeled">0</strong><small>Rows with a valid expected label</small></article><article class="panel metric-card"><span>MACRO F1</span><strong id="evalMacroF1">—</strong><small>Average across Ham, Spam, and Scam</small></article></div><section class="panel screen-panel"><h2>Confusion matrix</h2><p class="panel-explainer">Rows are expected labels; columns are Mailhelp predictions.</p><div class="table-wrap"><table class="results-table matrix-table"><thead><tr><th>EXPECTED ↓ / PREDICTED →</th><th>HAM</th><th>SPAM</th><th>SCAM</th></tr></thead><tbody id="confusionRows"></tbody></table></div></section><section class="panel screen-panel"><h2>Per-category metrics</h2><div class="table-wrap"><table class="results-table"><thead><tr><th>CATEGORY</th><th>PRECISION</th><th>RECALL</th><th>F1 SCORE</th><th>SUPPORT</th></tr></thead><tbody id="classMetrics"></tbody></table></div></section><p class="method-note">These values measure agreement with the labels in this dataset. A hand-written demonstration dataset cannot establish real-world performance.</p></div>
+      </section>
+
+      <section class="app-page" id="page-experiments" data-title="Comparison lab">
+        <section class="hero screen-hero"><h1>Comparison lab</h1><p>Compare the campus and finance mailboxes. Change the scam threshold to see which messages switch categories and how many scams the classifier misses.</p></section>
+        <section class="panel screen-panel"><div class="screen-toolbar"><button class="primary-button" type="button" id="compareRun">Analyze both mailboxes</button><label for="compareThreshold">Minimum scam score</label><select id="compareThreshold" disabled><option>1</option><option>2</option><option value="3" selected>3 · current classifier</option><option>4</option><option>5</option><option>6</option></select></div><p id="compareStatus" role="status">Each mailbox contains 14 labeled synthetic messages.</p></section>
+        <div id="compareResults" hidden><section class="panel screen-panel"><h2>Performance by mailbox</h2><div class="table-wrap"><table class="results-table"><thead><tr><th>Mailbox</th><th>Label agreement</th><th>Missed scams</th><th>False scam alerts</th><th>Changed predictions</th></tr></thead><tbody id="compareMetrics"></tbody></table></div></section>
+        <section class="panel screen-panel"><h2>Inspect the evidence</h2><p>Open a disagreement or changed prediction to read the message and inspect the original assessment.</p><div class="table-wrap"><table class="results-table"><thead><tr><th>Mailbox</th><th>Subject</th><th>Expected</th><th>Original</th><th>Experiment</th></tr></thead><tbody id="compareEvidence"></tbody></table></div><p id="compareEmpty" hidden>All predictions agree with the labels and original results.</p></section></div>
+      </section>
+      <section class="app-page" id="page-senders" data-title="Sender insights">
+        <section class="hero screen-hero"><h1>Sender insights</h1><p>Summarize analyzed rows by sender domain. A domain summary is descriptive, not a reputation check.</p></section>
+        <section class="panel screen-panel"><div id="senderEmpty" class="empty-report">Run a dataset with a sender column to see domain summaries.</div><div id="senderContent" hidden><div class="table-wrap"><table class="results-table"><thead><tr><th>DOMAIN</th><th>EMAILS</th><th>HAM</th><th>SPAM</th><th>SCAM</th><th>REVIEW</th></tr></thead><tbody id="senderRows"></tbody></table></div></div></section>
+      </section>
+
+      <section class="app-page" id="page-review-queue" data-title="Review queue">
+        <section class="hero screen-hero"><h1>Review queue</h1><p>Save messages for follow-up, record a corrected category, and add a note. Corrections are stored in this browser and do not retrain the rule engine.</p></section>
+        <div class="results-toolbar queue-toolbar"><span id="reviewQueueCount">No saved messages</span><div><button id="exportReviewQueue" class="text-button" type="button">Export queue CSV ↓</button><button id="clearReviewQueue" class="text-button" type="button">Clear queue</button></div></div>
+        <section class="panel screen-panel"><div id="reviewQueueEmpty" class="empty-report">Open an email from analysis or Gmail and choose “Add to review queue”.</div><div class="table-wrap"><table id="reviewQueueTable" class="results-table"><thead><tr><th>SUBJECT / SENDER</th><th>PREDICTED</th><th>CORRECTED LABEL</th><th>REVIEW NOTE</th><th>SAVED</th><th>ACTION</th></tr></thead><tbody id="reviewQueueRows"></tbody></table></div></section>
+      </section>
+
+      <section class="app-page" id="page-signals" data-title="Signal library">
+        <section class="hero screen-hero"><h1>Signal library</h1><p>Review the phrase rules used by the single-email analyzer and what each signal is intended to indicate.</p></section>
+        <section class="panel screen-panel"><div class="screen-toolbar"><input id="signalSearch" type="search" placeholder="Search signal phrases" aria-label="Search signal phrases"/><select id="signalCategory" aria-label="Filter signal category"><option value="all">All categories</option><option value="spam">Spam</option><option value="scam">Scam</option></select></div><div class="table-wrap"><table class="results-table"><thead><tr><th>PHRASE</th><th>TYPE</th><th>WEIGHT</th><th>REASON</th></tr></thead><tbody id="signalRows"></tbody></table></div><p class="panel-explainer">Weights are heuristic rule values, not probabilities. A phrase alone does not prove an email is malicious.</p></section>
+      </section>
+
+      <section class="app-page" id="page-analytics" data-title="Analytics">
+        <section class="hero screen-hero"><h1>Analytics</h1><p>Explore the shape of the current dataset and the strength of its rule-based predictions.</p></section>
+        <section class="analytics-grid"><article class="panel screen-panel"><h2>Category distribution</h2><div id="distributionChart" class="distribution-chart"></div></article><article class="panel screen-panel"><h2>Rule signal strength</h2><div id="strengthChart" class="distribution-chart"></div></article></section><section class="panel insight"><h2>Dataset quality</h2><p id="qualitySummary">Load a CSV to inspect label coverage and missing fields.</p></section><section id="analyticsEmpty" class="panel screen-panel empty-report">Run a dataset analysis to populate analytics.</section>
+      </section>
+
+      <section class="app-page" id="page-method" data-title="Methodology">
+        <section class="hero screen-hero"><h1>Methodology</h1><p>Understand the data flow, classification rules, summary method, and evaluation limits.</p></section>
+        <section class="how method-page" id="how-it-works"><div><div class="step">RULE BASED CLASSIFICATION</div><h2>How the check works</h2></div><div class="how-cards"><article><span>01</span><strong>Normalize and match</strong><p>Checks subject and message text for a curated list of credential, payment, urgency, and promotional phrases.</p></article><article><span>02</span><strong>Score each category</strong><p>Spam and scam signals have heuristic weights. Thresholds assign Ham, Spam, or Scam and mark uncertain messages for review.</p></article><article><span>03</span><strong>Show evidence</strong><p>Matched phrases and reasons are displayed. The mail summary extracts key sentences from the message locally.</p></article></div><div class="method-note">The classifier is not a trained machine-learning model. It does not verify sender authentication or visit links. Treat results as a review aid, not a security guarantee.</div></section>
+      </section>
+
+      <section class="app-page" id="page-settings" data-title="Settings">
+        <section class="hero screen-hero"><h1>Settings & privacy</h1><p>Check local service status and review how Mailhelp handles message data.</p></section>
+        <section class="panel screen-panel service-card"><div><div class="step">PYTHON ANALYSIS SERVICE</div><h2 id="apiHealthLabel">Checking service status</h2><p id="apiHealthDetail">The local API powers CSV analysis and Matplotlib charts.</p></div><button id="checkApiHealth" class="file-button" type="button">Check again</button></section>
+        <section class="panel screen-panel privacy-card"><h2>Privacy and data handling</h2><ul><li>Single-email analysis runs in the browser.</li><li>CSV data is sent only to the local Python service on this computer.</li><li>Gmail access is optional, read-only, and requested after you click Connect.</li><li>Only messages you save to the review queue are retained in this browser’s local storage. Remove them from the queue to delete them.</li><li>Gmail access tokens remain in page memory and are not saved.</li></ul></section>
+      </section>
+
+      <dialog class="email-dialog" id="emailDialog" aria-labelledby="detailSubject">
+        <div class="email-dialog-inner">
+          <div class="dialog-top"><div class="step">EMAIL MESSAGE</div><button class="dialog-close" id="closeEmailDialog" type="button" aria-label="Close email">×</button></div>
+          <h2 id="detailSubject">Email subject</h2>
+          <div class="detail-meta"><span id="detailSender"></span><span id="detailCategory" class="category-pill ham"></span></div><div id="detailReview" class="detail-review"></div>
+          <section class="detail-mail-summary"><h3>Mail summary</h3><p id="detailSummary"></p><small>Extracted from the message text · processed locally</small></section>
+          <section class="detail-signals" id="detailSignalsSection"><h3>Matched keyword signals and why they matter</h3><div id="detailSignals" class="detail-signal-list"></div></section>
+          <pre id="detailBody" class="detail-body"></pre>
+          <div class="queue-add-row"><button id="saveToReviewQueue" class="primary-button" type="button">Add to review queue <span class="arrow">＋</span></button><button id="copyMailSummary" class="text-button" type="button">Copy summary</button><span id="queueActionStatus" role="status"></span></div>
+          <div class="dialog-footer"><button class="file-button" id="closeEmailDialogBottom" type="button">Close</button></div>
+        </div>
+      </dialog>
+
+      <footer><span>MAILHELP <span class="brand-dot">·</span> LOCAL ANALYSIS WORKSPACE</span><span>Email risk review and data exploration</span></footer>
+    </main>
+  </div>
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+
+  <aside id="botPanel" hidden aria-label="Your Chick">
+    <header><strong>🐣 Your Chick</strong><button type="button" id="botClose" aria-label="Close Your Chick">×</button></header>
+    <label class="bot-source">Search in <select id="botSource"><option value="dataset">Current dataset</option><option value="gmail">Loaded Gmail inbox</option></select></label>
+    <small id="botScope"></small>
+    <div id="botHistory" role="log" aria-label="Conversation"></div>
+    <div id="botPrompts"><button>List datasets</button><button>Order updates</button><button>Admissions</button><button>List all ham</button><button>Summary</button><button>Summarize those</button><button>Start over</button></div>
+    <form id="botForm"><input id="botInput" aria-label="Ask about your mail" placeholder="Ask about a topic, sender or subject…" maxlength="300" required><button class="primary-button">Ask</button></form>
+  </aside>
+  <script src="config.js"></script>
+  <script src="app.js?v=signals-1"></script>
+  <script src="mail-bot.js?v=4"></script>
+</body>
+</html>

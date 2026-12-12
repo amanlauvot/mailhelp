@@ -1,0 +1,8 @@
+sender,subject,body,expected_category
+office@hotel.example,Group booking,The conference group has confirmed twelve rooms for Tuesday.,ham
+operations@hotel.example,Late arrival,Please hold the reserved room until the evening train arrives.,ham
+team@hotel.example,Breakfast roster,Two staff members have swapped the Sunday breakfast shift.,ham
+offers@external.example,Hotel supplier showcase,Limited time offer on passes to Hotel supplier showcase. Act now for discounted entry.,spam
+catalogue@external.example,reservation planner,Claim a free gift with every reservation planner purchase. This unsolicited catalogue is available all week.,spam
+claims@external.example,Action requested,Buy gift cards to secure the inspection appointment.,scam
+contact@external.example,Confidential follow-up,Move the guest deposit to my personal account before the audit.,scam

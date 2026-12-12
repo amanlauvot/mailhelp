@@ -1,0 +1,8 @@
+sender,subject,body,expected_category
+office@agriculture.example,Harvest pickup,The cooperative truck will collect the grain after weighing.,ham
+operations@agriculture.example,Irrigation schedule,Field three will receive its water allocation on Monday.,ham
+team@agriculture.example,Seed delivery,Two sacks were missing from the delivery. The supplier issued a credit note.,ham
+offers@external.example,Growers market,Limited time offer on passes to Growers market. Act now for discounted entry.,spam
+catalogue@external.example,seed catalogue,Claim a free gift with every seed catalogue purchase. This unsolicited catalogue is available all week.,spam
+claims@external.example,Action requested,Verify your account to receive the seasonal grant.,scam
+contact@external.example,Confidential follow-up,Pay the grant officer directly before your subsidy can be released.,scam

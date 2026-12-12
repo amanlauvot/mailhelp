@@ -1,0 +1,8 @@
+sender,subject,body,expected_category
+office@construction.example,Concrete pour,The concrete truck is booked after the morning formwork inspection.,ham
+operations@construction.example,Permit renewal,The municipal office confirmed receipt of the permit application.,ham
+team@construction.example,Lift plan,The revised crane radius avoids the temporary walkway.,ham
+offers@external.example,Builders showcase,Limited time offer on passes to Builders showcase. Act now for discounted entry.,spam
+catalogue@external.example,site planning kit,Claim a free gift with every site planning kit purchase. This unsolicited catalogue is available all week.,spam
+claims@external.example,Action requested,Make a wire transfer to this new account before the crane arrives.,scam
+contact@external.example,Confidential follow-up,Send your staff portal credentials to approve the revised permit.,scam

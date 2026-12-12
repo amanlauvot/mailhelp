@@ -1,0 +1,15 @@
+sender,subject,body,expected_category
+registrar@campus-mail.example,Exam room change,Your statistics exam has moved to room B12. The date and time remain the same.,ham
+library@campus-mail.example,Reserved book ready,Your copy of Applied Statistics is at the main desk until Friday.,ham
+faculty@campus-mail.example,Project review,"Bring your revised diagrams, sample CSV, and evaluation report to our meeting.",ham
+labs@campus-mail.example,Lab access,The computing lab will open at ten tomorrow while maintenance finishes.,ham
+placements@campus-mail.example,Interview schedule,Your mock interview begins at 11:30. Please bring a printed resume.,ham
+finance@campus-mail.example,Fee receipt available,Your semester fee receipt is available through the student portal.,ham
+faculty@campus-mail.example,Security workshop,In class we will discuss why requests for gift cards deserve scrutiny.,ham
+events@campus-mail.example,Workshop follow-up,Attached are the notes from the session you attended last week.,ham
+deals@promotions.example,Campus clearance,Limited time offer on stationery bundles. Act now for a free gift.,spam
+offers@promotions.example,Surprise winner,Congratulations! You have won a student rewards bundle.,spam
+deals@promotions.example,Weekend promotion,An unsolicited catalogue of discounted backpacks is waiting for you.,spam
+accounts@account-desk.example,Mailbox deadline,Your account will be suspended. Verify your account to retain access.,scam
+payments@payment-services.example,Faculty request,Please purchase gift cards and send the numbers to release a grant.,scam
+awards@award-office.example,Scholarship processing,Pay a processing deposit to collect a scholarship you never applied for.,scam

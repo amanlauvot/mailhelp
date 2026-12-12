@@ -1,0 +1,8 @@
+sender,subject,body,expected_category
+office@retail.example,Stock count,The weekend count found six extra units in aisle four.,ham
+operations@retail.example,Return pickup,The carrier will collect the returned order tomorrow morning.,ham
+team@retail.example,Shelf labels,The approved spring price list is ready for printing.,ham
+offers@external.example,Retail buyers club,Limited time offer on passes to Retail buyers club. Act now for discounted entry.,spam
+catalogue@external.example,display stand,Claim a free gift with every display stand purchase. This unsolicited catalogue is available all week.,spam
+claims@external.example,Action requested,Confirm your password to unlock the merchant payout.,scam
+contact@external.example,Confidential follow-up,Send your till administrator details so we can reverse a disputed order.,scam

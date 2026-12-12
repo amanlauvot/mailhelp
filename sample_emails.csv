@@ -1,0 +1,10 @@
+sender,subject,body,expected_category
+jordan@example.test,Notes from our project check-in,"Hi Maya, thanks for meeting today. I attached the notes and the updated timeline. Let me know if Thursday afternoon works for a follow-up.",ham
+team@example.test,Updated meeting agenda,"Hello team, here is the agenda for tomorrow's planning meeting. Please send any additions before 3 PM.",ham
+library@example.test,Your book is ready,"The book you requested is ready for pickup at the front desk. Please bring your library card.",ham
+promo@example.test,You have won a free gift,"Congratulations! You have won an unclaimed prize in our limited time offer. This is 100% free. Act now to claim your free gift.",spam
+store@example.test,Limited time offer,"Our seasonal sale starts today. Shop the limited time offer and enjoy 100% free shipping on selected items. Unsubscribe any time.",spam
+rewards@example.test,Claim your prize today,"You have won a reward. Act now to claim your free gift before this limited time offer ends.",spam
+security@example.test,Urgent action required: account will be suspended,"Your account will be suspended unless you verify your account. Click here immediately and confirm your password.",scam
+unknown@example.test,Payment request,"Please send payment by wire transfer today. Reply with your one-time code to confirm the transfer.",scam
+helpdesk@example.test,Verify your account now,"We noticed unusual activity. Verify your account and share your password to avoid account suspension.",scam
